@@ -1,229 +1,176 @@
-# TeamHub – Team Collaboration & Project Management Platform
+```markdown
+<div align="center">
 
-\<p align="center">   \<strong>A centralized workspace for modern teams to collaborate, manage projects, and streamline workflows.\</strong> \</p>
+# TeamHub
+**A centralized workspace for modern teams to collaborate, manage projects, and streamline workflows.**
 
-\<p align="center">   \<a href="[https://github.com/Priyanshu-310704/teamhub-backend](https://github.com/Priyanshu-310704/teamhub-backend)">Backend\</a> •   \<a href="[https://github.com/Priyanshu-310704/teamhub-frontend](https://github.com/Priyanshu-310704/teamhub-frontend)">Frontend\</a> •   \<a href="[https://github.com/Priyanshu-310704/teamhub-infrastructure](https://github.com/Priyanshu-310704/teamhub-infrastructure)">Infrastructure\</a> \</p>
+[![Backend](https://img.shields.io/badge/Repo-Backend-blue?logo=github)](https://github.com/Priyanshu-310704/teamhub-backend)
+[![Frontend](https://img.shields.io/badge/Repo-Frontend-61DAFB?logo=github)](https://github.com/Priyanshu-310704/teamhub-frontend)
+[![Infrastructure](https://img.shields.io/badge/Repo-Infrastructure-7B42BC?logo=github)](https://github.com/Priyanshu-310704/teamhub-infrastructure)
+
+![Java](https://img.shields.io/badge/Java-25-ED8B00?logo=openjdk&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.x-6DB33F?logo=springboot&logoColor=white)
+![React](https://img.shields.io/badge/React-TypeScript-20232A?logo=react&logoColor=61DAFB)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Flyway-316192?logo=postgresql&logoColor=white)
+![Terraform](https://img.shields.io/badge/Terraform-AWS-7B42BC?logo=terraform&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-Jenkins-2496ED?logo=docker&logoColor=white)
+
+</div>
 
 ---
 
 ## Overview
 
-**TeamHub** is a full-stack team collaboration and project management platform designed to simplify how organizations manage projects, coordinate teams, and track development workflows.
+**TeamHub** is a full-stack team collaboration and project management platform built to simplify how engineering organizations organize projects, coordinate teams, and track delivery workflows. 
 
-It provides a centralized workspace where teams can organize projects, manage tasks, assign responsibilities, collaborate, and monitor progress.
+The platform follows a decoupled, multi-repository architecture separating client interfaces, core business APIs, and cloud infrastructure automation.
 
-The platform follows a modular architecture with independently maintained frontend, backend, and infrastructure repositories.
+### Ecosystem Repositories
 
-## Repositories
+| Component | Repository | Primary Responsibility |
+| :--- | :--- | :--- |
+| **Frontend** | [`teamhub-frontend`](https://github.com/Priyanshu-310704/teamhub-frontend) | Responsive React + TypeScript client interface and state management |
+| **Backend** | [`teamhub-backend`](https://github.com/Priyanshu-310704/teamhub-backend) | RESTful APIs, RBAC security, business logic, persistence, and AI services |
+| **Infrastructure** | [`teamhub-infrastructure`](https://github.com/Priyanshu-310704/teamhub-infrastructure) | Terraform IaC, CI/CD pipelines, deployment/rollback scripts, and monitoring |
 
-| Component      | Repository                                                                           | Description                                           |
-| -------------- | ------------------------------------------------------------------------------------ | ----------------------------------------------------- |
-| Frontend       | [teamhub-frontend](https://github.com/Priyanshu-310704/teamhub-frontend)             | User interface and client-side application            |
-| Backend        | [teamhub-backend](https://github.com/Priyanshu-310704/teamhub-backend)               | REST APIs, business logic, security and persistence   |
-| Infrastructure | [teamhub-infrastructure](https://github.com/Priyanshu-310704/teamhub-infrastructure) | Infrastructure provisioning and deployment automation |
+---
 
 ## Key Features
 
-- **Project Management:** Create, organize, and manage projects.
-- **Task Management:** Create tasks, assign team members, set priorities, and track progress.
-- **Team Collaboration:** Enable teams to coordinate work and share updates.
-- **Role-Based Access Control:** Manage access based on user roles and permissions.
-- **Dashboard:** Monitor project activities and task progress.
-- **AI Integration:** Introduce AI-powered assistance into project workflows.
-- **Infrastructure Automation:** Provision and manage infrastructure using Terraform.
-- **Deployment Automation:** Automate deployment workflows with scripts and health verification.
+- **Project & Task Management:** Create projects, assign tasks to team members, set priority levels, and track progress across workflow stages.
+- **Team Collaboration:** Centralized workspaces for coordinating deliverables and sharing status updates.
+- **Role-Based Access Control (RBAC):** Granular endpoint and resource protection powered by Spring Security and JWT authentication.
+- **AI-Assisted Workflows:** Integrated Spring AI and Google GenAI capabilities to assist with project and task operations.
+- **Automated Infrastructure & Rollbacks:** Repeatable AWS provisioning via Terraform paired with health-checked deployment and automated rollback scripts.
+- **Full-Stack Observability:** Real-time application metrics and system health dashboards powered by Prometheus and Grafana.
 
-## Technology Stack
-
-### Frontend
-
-- React
-- TypeScript
-- Modern component-based architecture
-
-### Backend
-
-- Java 25
-- Spring Boot 4.x
-- Spring Security
-- Spring Data JPA / Hibernate
-- REST APIs
-- JWT Authentication
-
-### Database
-
-- PostgreSQL
-- Flyway
-- HikariCP
-
-### AI Integration
-
-- Spring AI
-- Google GenAI
-
-### DevOps & Infrastructure
-
-- Docker
-- Docker Compose
-- AWS
-- Terraform
-- Jenkins
-- Prometheus
-- Grafana
+---
 
 ## System Architecture
 
 ```text
-                   USERS
-                     |
-                     v
-              REACT FRONTEND
-                     |
-                REST APIs
-                     |
-                     v
-             SPRING BOOT BACKEND
-                     |
-          +----------+----------+
-          |          |          |
-          v          v          v
-       SECURITY   SERVICES   SPRING AI
-          |          |          |
-          +----------+----------+
-                     |
-                     v
-                POSTGRESQL
+                        ┌─────────────┐
+                        │    Users    │
+                        └──────┬──────┘
+                               │ HTTPS
+                               ▼
+                 ┌───────────────────────────┐
+                 │  React + TypeScript SPA   │
+                 └─────────────┬─────────────┘
+                               │ REST APIs (JWT)
+                               ▼
+          ┌─────────────────────────────────────────┐
+          │         Spring Boot 4.x Backend         │
+          │  ┌───────────┐ ┌──────────┐ ┌─────────┐ │
+          │  │ Security  │ │ Services │ │Spring AI│ │
+          │  └─────┬─────┘ └────┬─────┘ └────┬────┘ │
+          └────────┼────────────┼────────────┼──────┘
+                   └────────────┼────────────┘
+                                │ JPA / HikariCP
+                                ▼
+                   ┌─────────────────────────┐
+                   │  PostgreSQL + Flyway    │
+                   └─────────────────────────┘
 
+─────────────────────────────────────────────────────────────
+                   Infrastructure & DevOps
+  [Terraform] ──► [AWS] ◄── [Jenkins CI/CD] ◄── [Docker]
+                    │
+                    └──► [Prometheus & Grafana]
 
-          INFRASTRUCTURE LAYER
-                     |
-          +----------+----------+
-          |          |          |
-          v          v          v
-       TERRAFORM   DOCKER    JENKINS
-          |          |          |
-          +----------+----------+
-                     |
-                     v
-               AWS DEPLOYMENT
 ```
 
-## Infrastructure Repository Structure
+---
+
+## Technology Stack
+
+| Layer | Technologies |
+| --- | --- |
+| **Frontend** | React, TypeScript, Component-Based Architecture |
+| **Backend** | Java 25, Spring Boot 4.x, Spring Security, Spring Data JPA / Hibernate, JWT |
+| **Database** | PostgreSQL, Flyway Migrations, HikariCP |
+| **AI Integration** | Spring AI, Google GenAI |
+| **DevOps & Cloud** | AWS, Terraform, Docker, Docker Compose, Jenkins |
+| **Observability** | Prometheus, Grafana |
+
+---
+
+## Repository Structure (`teamhub-infrastructure`)
 
 ```text
 teamhub-infrastructure/
-│
-├── terraform/
-│   └── Infrastructure provisioning
-│
-├── scripts/
-│   └── Deployment and rollback automation
-│
-├── TeamHubFinalProjectReport1.pdf
-│
+├── terraform/                     # AWS Infrastructure as Code (IaC) definitions
+├── scripts/                       # Automated deployment, health-check & rollback scripts
+├── TeamHubFinalProjectReport1.pdf # Comprehensive project & architecture report
 ├── .gitignore
-│
 └── README.md
+
 ```
 
-## Infrastructure & Deployment
+---
 
-The infrastructure repository contains the Terraform configurations and automation scripts used to manage TeamHub's infrastructure and deployment workflows.
+## Infrastructure & Deployment Workflow
 
-### Terraform
+* **Infrastructure as Code (Terraform):** Defines and provisions cloud compute, networking, and database resources reproducibly.
+* **Containerization (Docker):** Ensures parity across local development, CI testing, and production environments.
+* **CI/CD Pipelines (Jenkins):** Automates build verification, container packaging, and deployment triggers.
+* **Resilient Deployments:** Custom shell automation verifies post-deploy health endpoints and automatically triggers rollbacks if checks fail.
+* **Monitoring (Prometheus & Grafana):** Scrapes JVM/application metrics and visualizes system performance.
 
-Infrastructure as Code (IaC) is used to define and provision cloud infrastructure in a repeatable and maintainable manner.
-
-### Deployment Automation
-
-The deployment scripts are designed to support:
-
-- Application deployment.
-- Deployment health verification.
-- Failure detection.
-- Rollback to a previous deployment when required.
-
-### Containerization
-
-Docker provides consistent application environments across development and deployment.
-
-### CI/CD
-
-Jenkins is used in the project's CI/CD workflow to automate build, testing, and deployment stages.
-
-### Monitoring
-
-Prometheus and Grafana are part of the project's monitoring stack for collecting application metrics and visualizing system health.
+---
 
 ## Getting Started
 
-### 1. Clone the Infrastructure Repository
+### Prerequisites
+
+* [Git](https://git-scm.com/)
+* [Terraform](https://developer.hashicorp.com/terraform/downloads) (`>= 1.5`)
+* [Docker & Docker Compose](https://docs.docker.com/get-docker/)
+* Configured AWS CLI credentials (`aws configure`)
+
+### 1. Clone Repositories
 
 ```bash
-git clone https://github.com/Priyanshu-310704/teamhub-infrastructure.git
-
+# Clone the infrastructure repository
+git clone [https://github.com/Priyanshu-310704/teamhub-infrastructure.git](https://github.com/Priyanshu-310704/teamhub-infrastructure.git)
 cd teamhub-infrastructure
+
+# Optional: Clone application repositories alongside infrastructure
+git clone [https://github.com/Priyanshu-310704/teamhub-backend.git](https://github.com/Priyanshu-310704/teamhub-backend.git)
+git clone [https://github.com/Priyanshu-310704/teamhub-frontend.git](https://github.com/Priyanshu-310704/teamhub-frontend.git)
+
 ```
 
-### 2. Clone the Application Repositories
-
-```bash
-git clone https://github.com/Priyanshu-310704/teamhub-backend.git
-
-git clone https://github.com/Priyanshu-310704/teamhub-frontend.git
-```
-
-### 3. Infrastructure Setup
-
-Navigate to the Terraform directory:
+### 2. Provision Infrastructure
 
 ```bash
 cd terraform
-```
 
-Initialize Terraform:
-
-```bash
+# Initialize providers and modules
 terraform init
-```
 
-Review the infrastructure execution plan:
-
-```bash
+# Preview infrastructure changes
 terraform plan
-```
 
-Apply infrastructure changes only after reviewing the plan and configuring the required AWS credentials:
-
-```bash
+# Apply configuration (ensure AWS credentials and tfvars are configured)
 terraform apply
+
 ```
 
-> Note: Configure the required variables, AWS credentials, and environment-specific settings before provisioning resources.
+> **Note:** Configure your environment-specific variables (`terraform.tfvars`) and verify AWS IAM permissions before running `terraform apply`.
 
-## Project Goals
-
-- Build a maintainable full-stack application.
-- Apply clean backend architecture and secure API design.
-- Develop a scalable relational database model.
-- Automate infrastructure provisioning.
-- Establish reliable deployment and rollback workflows.
-- Improve application observability through monitoring.
+---
 
 ## Documentation
 
-For detailed implementation and project documentation, refer to the project report included in this repository.
+For detailed system design, database schemas, API specifications, and implementation notes, refer to [`TeamHubFinalProjectReport1.pdf`](https://www.google.com/search?q=./TeamHubFinalProjectReport1.pdf) in this repository.
+
+---
 
 ## Author
 
 **Priyanshu**
 
-Full-Stack Developer | Java | Spring Boot | React | DevOps
-
-GitHub: [Priyanshu-310704](https://github.com/Priyanshu-310704)
+Full-Stack & DevOps Engineer — Java • Spring Boot • React • Cloud Infrastructure
 
 ---
-
-\<p align="center">
-&#x20; \<strong>TeamHub – Build Together. Work Smarter. Ship Faster.\</strong>
-\</p>
